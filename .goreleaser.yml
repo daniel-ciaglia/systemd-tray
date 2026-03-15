@@ -1,0 +1,48 @@
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: systemd-tray
+    main: ./cmd/systemd-tray
+    binary: systemd-tray
+    env:
+      - CGO_ENABLED=1
+      - CC=clang
+    goos: [linux]
+    goarch: [amd64]
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+
+archives:
+  - id: systemd-tray-release
+    ids: [systemd-tray]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - src: assets/systemd-tray.desktop
+        dst: .
+        strip_parent: true
+      - src: assets/autostart/systemd-tray.desktop
+        dst: autostart
+        strip_parent: true
+      - src: assets/systemd-tray.svg
+        dst: .
+        strip_parent: true
+      - src: assets/polkit/com.example.systemd-tray.policy
+        dst: polkit
+        strip_parent: true
+      - LICENSE
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^chore:"
+      - "^test:"
+      - "^docs:"

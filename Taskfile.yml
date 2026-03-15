@@ -1,0 +1,122 @@
+version: "3"
+
+vars:
+  BINARY: dist/systemd-tray
+  BINARY_INSTALL: systemd-tray
+  CMD: ./cmd/systemd-tray
+
+env:
+  CGO_ENABLED: "1"
+  CC: clang
+
+tasks:
+  default:
+    desc: List available tasks
+    silent: true
+    cmd: task --list
+
+  build:
+    desc: Compile the binary (dev build)
+    cmd: go build -o {{.BINARY}} {{.CMD}}
+    sources:
+      - "**/*.go"
+      - go.mod
+      - go.sum
+    generates:
+      - "{{.BINARY}}"
+
+  build:release:
+    desc: Compile with version ldflag and symbols stripped for release (amd64)
+    vars:
+      VERSION:
+        sh: git describe --tags --always --dirty 2>/dev/null || echo "dev"
+    cmd: go build -ldflags "-s -w -X main.version={{.VERSION}}" -o {{.BINARY}} {{.CMD}}
+    env:
+      GOARCH: amd64
+      GOOS: linux
+
+  test:
+    desc: Run unit tests with race detector
+    cmd: go test -race ./tests/unit/...
+
+  lint:
+    desc: Run golangci-lint
+    cmd: golangci-lint run ./...
+
+  lint:fix:
+    desc: Run golangci-lint with auto-fix
+    cmd: golangci-lint run --fix ./...
+
+  deadcode:
+    desc: Find unreachable functions (whole-program analysis)
+    cmd: go tool deadcode -test ./...
+
+  fmt:
+    desc: Format all Go source files with gofumpt
+    cmd: gofumpt -w .
+
+  fmt:check:
+    desc: Check formatting without modifying files (for CI)
+    cmd: |
+      unformatted=$(gofumpt -l .)
+      if [ -n "$unformatted" ]; then
+        echo "Unformatted files:"
+        echo "$unformatted"
+        exit 1
+      fi
+      echo "All files formatted."
+
+  vet:
+    desc: Run go vet
+    cmd: go vet ./...
+
+  fix:
+    desc: Run go fix
+    cmd: go fix ./...
+
+  tidy:
+    desc: Tidy and verify the module graph
+    cmds:
+      - go mod tidy
+      - go mod verify
+
+  check:
+    desc: Full pre-commit gate — fmt:check, fix, vet, lint, deadcode, test
+    cmds:
+      - task: fmt:check
+      - task: fix
+      - task: vet
+      - task: lint
+      - task: deadcode
+      - task: test
+
+  install:
+    desc: Install binary, desktop file and icon to ~/.local
+    deps: [build:release]
+    cmds:
+      - install -Dm755 {{.BINARY}} ~/.local/bin/{{.BINARY_INSTALL}}
+      - install -Dm644 assets/systemd-tray.desktop ~/.local/share/applications/systemd-tray.desktop
+      - install -Dm644 assets/autostart/systemd-tray.desktop ~/.config/autostart/systemd-tray.desktop
+      - install -Dm644 assets/systemd-tray.svg ~/.local/share/icons/hicolor/scalable/apps/systemd-tray.svg
+      - update-desktop-database ~/.local/share/applications/ 2>/dev/null || true
+      - gtk-update-icon-cache -t ~/.local/share/icons/hicolor 2>/dev/null || true
+      - cmd: |
+          echo "NOTE: To enable system unit control, install the polkit policy with:"
+          echo "  sudo install -Dm644 assets/polkit/com.example.systemd-tray.policy /usr/share/polkit-1/actions/"
+        silent: true
+
+  uninstall:
+    desc: Remove installed binary, desktop file and icon from ~/.local
+    cmds:
+      - rm -f ~/.local/bin/{{.BINARY_INSTALL}}
+      - rm -f ~/.local/share/applications/systemd-tray.desktop
+      - rm -f ~/.config/autostart/systemd-tray.desktop
+      - rm -f ~/.local/share/icons/hicolor/scalable/apps/systemd-tray.svg
+      - update-desktop-database ~/.local/share/applications/ 2>/dev/null || true
+      - gtk-update-icon-cache -t ~/.local/share/icons/hicolor 2>/dev/null || true
+
+  clean:
+    desc: Remove build artifacts and clear build cache
+    cmds:
+      - rm -f {{.BINARY}}
+      - go clean -cache

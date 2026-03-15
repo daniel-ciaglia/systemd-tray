@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=systemd Tray
+Comment=Manage systemd user services from the system tray
+Exec=systemd-tray
+Icon=systemd-tray
+Categories=System;Monitor;
+Keywords=systemd;services;tray;
+StartupNotify=false

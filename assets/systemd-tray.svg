@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <!-- Background -->
+  <rect width="48" height="48" rx="4" fill="#1b2031"/>
+
+  <!-- 3x3 grid of dots, 16px cell size, 5px radius, 3px gap -->
+  <!-- Row 0: green (#23c45e) -->
+  <circle cx="10" cy="10" r="5" fill="#23c45e"/>
+  <circle cx="24" cy="10" r="5" fill="#23c45e"/>
+  <circle cx="38" cy="10" r="5" fill="#23c45e"/>
+
+  <!-- Row 1: amber (#f0a030) -->
+  <circle cx="10" cy="24" r="5" fill="#f0a030"/>
+  <circle cx="24" cy="24" r="5" fill="#f0a030"/>
+  <circle cx="38" cy="24" r="5" fill="#f0a030"/>
+
+  <!-- Row 2: red, grey, grey (#e5534b, #6b7280, #6b7280) -->
+  <circle cx="10" cy="38" r="5" fill="#e5534b"/>
+  <circle cx="24" cy="38" r="5" fill="#6b7280"/>
+  <circle cx="38" cy="38" r="5" fill="#6b7280"/>
+</svg>
