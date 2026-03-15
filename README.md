@@ -4,32 +4,11 @@ A Linux system tray application that shows the status of systemd services as col
 dots — green for running, grey for stopped, red for failed. Right-click to start or
 stop services without opening a terminal.
 
-## Install
-
-1. Extract and install:
-   ```bash
-   tar -xzf systemd-tray-<version>-linux-amd64.tar.gz
-   cd systemd-tray-<version>
-   install -Dm755 systemd-tray            ~/.local/bin/systemd-tray
-   install -Dm644 systemd-tray.desktop    ~/.local/share/applications/systemd-tray.desktop
-   install -Dm644 systemd-tray.svg        ~/.local/share/icons/hicolor/scalable/apps/systemd-tray.svg
-   update-desktop-database ~/.local/share/applications/
-   ```
-   To control **system** services (optional):
-   ```bash
-   sudo install -Dm644 com.example.systemd-tray.policy \
-       /usr/share/polkit-1/actions/com.example.systemd-tray.policy
-   ```
-
-2. Run: `systemd-tray &`
-
-**Autostart at login:**
+To control **system** services (optional):
 ```bash
-install -Dm644 systemd-tray.desktop ~/.config/autostart/systemd-tray.desktop
+sudo install -Dm644 com.example.systemd-tray.policy \
+    /usr/share/polkit-1/actions/com.example.systemd-tray.policy
 ```
-
-**Requirements:** Linux with a systemd user session; desktop environment with
-StatusNotifierItem tray support (GNOME + AppIndicator extension, KDE Plasma, XFCE, etc.).
 
 ## Usage
 
