@@ -13,11 +13,11 @@ import (
 	"github.com/diamondburned/gotk4/pkg/glib/v2"
 	"github.com/diamondburned/gotk4/pkg/gtk/v4"
 
-	"github.com/daniel-ciaglia/systemd-tray/internal/config"
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
-	sysd "github.com/daniel-ciaglia/systemd-tray/internal/systemd"
-	traypkg "github.com/daniel-ciaglia/systemd-tray/internal/tray"
-	"github.com/daniel-ciaglia/systemd-tray/internal/ui"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/config"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
+	sysd "codeberg.org/daniel-ciaglia/systemd-tray/internal/systemd"
+	traypkg "codeberg.org/daniel-ciaglia/systemd-tray/internal/tray"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/ui"
 )
 
 // version is set at build time via -ldflags "-X main.version=..."

@@ -1,4 +1,4 @@
-module github.com/daniel-ciaglia/systemd-tray
+module codeberg.org/daniel-ciaglia/systemd-tray
 
 go 1.26.1
 

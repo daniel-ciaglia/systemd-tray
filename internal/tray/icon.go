@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"image"
 
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
 	dtray "deedles.dev/tray"
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
 )
 
 // MenuItem represents one entry in the tray context menu.

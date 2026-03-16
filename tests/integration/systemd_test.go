@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
-	"github.com/daniel-ciaglia/systemd-tray/internal/systemd"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/systemd"
 )
 
 const testUnit = "systemd-tray-test.service"

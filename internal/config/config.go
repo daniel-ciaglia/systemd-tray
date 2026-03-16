@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
 )
 
 // Store reads and writes AppConfiguration atomically.

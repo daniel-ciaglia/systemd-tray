@@ -6,7 +6,7 @@ import (
 	"image/draw"
 	"math"
 
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
 )
 
 // iconSizes are the pixel dimensions supplied to the SNI pixmap array.

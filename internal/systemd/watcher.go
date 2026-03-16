@@ -6,8 +6,8 @@ import (
 	"context"
 	"time"
 
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
 	godbus "github.com/coreos/go-systemd/v22/dbus"
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
 )
 
 // Watcher observes systemd unit state changes in real time.

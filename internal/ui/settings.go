@@ -5,7 +5,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
 	"github.com/diamondburned/gotk4/pkg/gtk/v4"
 )
 

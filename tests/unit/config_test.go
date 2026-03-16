@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/daniel-ciaglia/systemd-tray/internal/config"
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/config"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
 )
 
 func TestLoad_MissingFile_ReturnsDefaults(t *testing.T) {

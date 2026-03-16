@@ -3,7 +3,7 @@ package unit_test
 import (
 	"testing"
 
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
 )
 
 // --- UnitFilter tests ---

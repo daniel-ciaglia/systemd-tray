@@ -28,6 +28,8 @@ sudo install -Dm644 com.example.systemd-tray.policy \
 **System services:** Settings → System units tab → type a name to search → check to add.
 Start/stop actions on system services prompt for your password via a system dialog.
 
+![](systemd-tray.webp)
+
 ## Build from source
 
 **Prerequisites:** Go 1.26, `CC=clang`, GTK4 headers, Task, golangci-lint, gofumpt.

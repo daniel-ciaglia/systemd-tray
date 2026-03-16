@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"os/exec"
 
+	"codeberg.org/daniel-ciaglia/systemd-tray/internal/model"
 	godbus "github.com/coreos/go-systemd/v22/dbus"
-	"github.com/daniel-ciaglia/systemd-tray/internal/model"
 )
 
 // ErrAuthCancelled is returned by systemController when the polkit dialog is
